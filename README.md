@@ -63,6 +63,10 @@ ESP A's built-in `BOOT` button (`GPIO 0`) is mapped as a 1-button navigator:
   /home/thejas/.platformio/penv/bin/pio device monitor -p /dev/ttyUSB0 -b 115200
   ```
 - **Quick serial test commands:** `info`, `free`, `help`
+- **If a new ESP32 clone loops on `try 0x4008059c` after flashing:** Flash the merged binary directly in `dout` mode at `115200` baud (holding `BOOT` while plugging in USB if auto-reset fails):
+  ```bash
+  /home/thejas/.platformio/penv/bin/esptool --chip esp32 --port /dev/ttyUSB0 --baud 115200 write-flash --flash-mode dout 0x0 firmware/Bruce-esp32-oled.bin
+  ```
 
 ### ESP B (`esp-b-bridge/` — `esp32dev`)
 - **Build & flash:**
