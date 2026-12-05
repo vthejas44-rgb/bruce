@@ -1,0 +1,5 @@
+.pio/
+*.bin
+.vscode/.browse.c_cpp.db*
+.vscode/ipch
+.idea
